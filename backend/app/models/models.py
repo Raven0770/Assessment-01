@@ -1,28 +1,71 @@
 from datetime import UTC, datetime
+from sqlalchemy import Column, String, ForeignKey
 from sqlmodel import Field, SQLModel
+from enum import Enum
 import uuid
+
+
+class TicketStatus(str, Enum):
+      OPEN = "OPEN"
+      IN_PROGRESS = "IN_PROGRESS"
+      CLOSED = "CLOSED"
+
+class PriorityEnum(str, Enum):
+      LOW = "LOW"
+      MEDIUM = "MEDIUM"
+      HIGH = "HIGH"
 
 
 class Users(SQLModel, table=True):
         __tablename__ = "users"
 
-        id: int = Field(default=None, primary_key=True)
+        id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
         full_name : str = Field(max_length=100, nullable=False)
         email: str = Field(nullable=False, unique=True)
         hashed_password: str = Field(nullable=False)
+        created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 
-class Tickets(SQLModel):
+class Tickets(SQLModel, table=True):
     __tablename__ = "tickets"
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    ticket_code: str = Field(unique=True, nullable=False, max_length=20)
+    ticket_code: str = Field(
+        unique=True,
+        nullable=False,
+        max_length=20,
+        schema_extra={"pattern": r"^TKT-\d{4}-\d{4}$"}
+    )
+
     title: str = Field(nullable=False, max_length=120)
     description : str = Field(nullable=False)
-    status : str = Field(default="open", nullable=False)
-    priority : str = Field(default='medium', nullable=False)
-    created_by : str = Field(nullable=False)
+
+    status : TicketStatus = Field(
+        default=TicketStatus.OPEN,
+        sa_column= Column(
+              String(20),
+              nullable=False,
+              server_default="OPEN"
+        )
+        )
+
+    priority : PriorityEnum = Field(
+        default=PriorityEnum.MEDIUM,
+        sa_column= Column(
+              String(10),
+              nullable=False,
+              server_default="MEDIUM"
+        )
+        )
+    created_by : uuid.UUID = Field(
+        default_factory=uuid.uuid4,
+        sa_column=Column(
+              ForeignKey('users.id', ondelete='CASCADE'),
+              nullable=False
+        )
+        
+    )
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     updated_at : datetime = Field(default_factory=lambda: datetime.now(UTC))
 
