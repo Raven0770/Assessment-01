@@ -24,3 +24,11 @@
 - Created Tables in DB through Alembic Migration
 
 
+
+
+# Day 3
+
+- Updated Model
+- Created Schema for Request And Respone (Create)
+- Created Repository (Ticket Creation)
+- Started to Implement Service For Note Creation. Need to continue from here.
