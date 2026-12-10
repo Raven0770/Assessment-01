@@ -6,6 +6,8 @@ node_modules/
 
 dist/
 
+backend/alembic/trash/
+
 # Python-generated files
 __pycache__/
 *.py[oc]

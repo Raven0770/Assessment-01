@@ -22,3 +22,5 @@
 - Understood How to implement Alembic Migration
 - Implemented Alembic Migration
 - Created Tables in DB through Alembic Migration
+
+

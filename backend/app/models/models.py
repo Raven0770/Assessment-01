@@ -1,5 +1,8 @@
-from datetime import UTC, datetime
-from sqlalchemy import Column, String, ForeignKey
+from datetime import UTC, datetime, timezone
+from sqlalchemy import Column, String, ForeignKey,Text
+from sqlalchemy import Enum as SAEnum
+from sqlalchemy import DateTime, func
+
 from sqlmodel import Field, SQLModel
 from enum import Enum
 import uuid
@@ -39,12 +42,13 @@ class Tickets(SQLModel, table=True):
     )
 
     title: str = Field(nullable=False, max_length=120)
-    description : str = Field(nullable=False)
+
+    description : str = Field(sa_column=Column(Text, nullable=False))
 
     status : TicketStatus = Field(
         default=TicketStatus.OPEN,
         sa_column= Column(
-              String(20),
+              SAEnum(TicketStatus, native_enum=False),
               nullable=False,
               server_default="OPEN"
         )
@@ -53,13 +57,12 @@ class Tickets(SQLModel, table=True):
     priority : PriorityEnum = Field(
         default=PriorityEnum.MEDIUM,
         sa_column= Column(
-              String(10),
+              SAEnum(PriorityEnum, native_enum=False),
               nullable=False,
               server_default="MEDIUM"
         )
         )
     created_by : uuid.UUID = Field(
-        default_factory=uuid.uuid4,
         sa_column=Column(
               ForeignKey('users.id', ondelete='CASCADE'),
               nullable=False
@@ -67,7 +70,10 @@ class Tickets(SQLModel, table=True):
         
     )
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
-    updated_at : datetime = Field(default_factory=lambda: datetime.now(UTC))
+    updated_at : datetime = Field(
+          default_factory=lambda: datetime.now(UTC),
+          sa_column_kwargs={"onupdate": lambda: datetime.now(timezone.utc)}
+    )
 
 """
 Column	Type	Constraints
