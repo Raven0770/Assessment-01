@@ -5,7 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, joinedload
 
-from app.models.models import Tickets, TicketStatus, PriorityEnum
+from app.models.models import Tickets, TicketStatusEnum, PriorityEnum
 
 class TicketRepository:
 
@@ -17,7 +17,7 @@ class TicketRepository:
             id: uuid.UUID,
             title: int,
             description: str,
-            status: TicketStatus,
+            status: TicketStatusEnum,
             priority: PriorityEnum,
             created_by: uuid.UUID,
             created_at: datetime,

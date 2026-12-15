@@ -1,31 +1,30 @@
 import uuid
 
-from app.models.models import TicketStatus, PriorityEnum, Tickets
+from app.models.models import TicketStatusEnum, PriorityEnum, Tickets
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from sqlmodel import SQLModel, Field
 
 
-class TicketCreate(BaseModel):
-    ticket_code: str = Field(min_length=10, max_length=20)
+class TicketBase(SQLModel):
     title: str = Field(min_length=10, max_length=120)
     description: str = Field(min_length=10, max_length=5000)
+    priority: PriorityEnum = Field(default=PriorityEnum.MEDIUM)
+    status: TicketStatusEnum = Field(default=TicketStatusEnum.OPEN)
 
+class TicketCreate(TicketBase):
+    pass
+    
 
-class TicketUpdate(BaseModel):
-    ticket_code: str = Field(min_length=10, max_length=20)
-    title: str = Field(min_length=10, max_length=120)
-    description: str = Field(min_length=10, max_length=5000)
+class TicketUpdate(TicketBase):
+    title: str | None = Field(default=None, max_length=120)
+    description: str | None
+    status: TicketStatusEnum | None
+    priority: PriorityEnum | None
 
-class TicketStatusUpdate(BaseModel):
-    status: TicketStatus
-
-class TicketResponse(BaseModel):
-    id: str
+class TicketResponse(SQLModel):
+    id: uuid.UUID
     ticket_code: str
-    title: str
-    description: str
-    status: TicketStatus
-    priority: PriorityEnum
-    created_by: datetime
+    created_by: uuid.UUID
     created_at: datetime
+    updated_at: datetime

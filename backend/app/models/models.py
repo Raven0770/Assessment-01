@@ -1,14 +1,14 @@
 from datetime import UTC, datetime, timezone
 from sqlalchemy import Column, String, ForeignKey,Text
 from sqlalchemy import Enum as SAEnum
-from sqlalchemy import DateTime, func
+from sqlalchemy import Index
 
 from sqlmodel import Field, SQLModel
 from enum import Enum
 import uuid
 
 
-class TicketStatus(str, Enum):
+class TicketStatusEnum(str, Enum):
       OPEN = "OPEN"
       IN_PROGRESS = "IN_PROGRESS"
       CLOSED = "CLOSED"
@@ -33,6 +33,10 @@ class Users(SQLModel, table=True):
 class Tickets(SQLModel, table=True):
     __tablename__ = "tickets"
 
+    __table_args__ = (
+        Index("idx_tickets_user_status", "created_by", "status"),
+    )
+
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     ticket_code: str = Field(
         unique=True,
@@ -45,10 +49,10 @@ class Tickets(SQLModel, table=True):
 
     description : str = Field(sa_column=Column(Text, nullable=False))
 
-    status : TicketStatus = Field(
-        default=TicketStatus.OPEN,
+    status : TicketStatusEnum = Field(
+        default=TicketStatusEnum.OPEN,
         sa_column= Column(
-              SAEnum(TicketStatus, native_enum=False),
+              SAEnum(TicketStatusEnum, native_enum=False),
               nullable=False,
               server_default="OPEN"
         )
