@@ -1,12 +1,18 @@
 
 # * Load .env variables (DB_URL, JWT_SECRET, EXPIRE_MINS)
 
+from typing import Literal
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 class Settings(BaseSettings):
     database_url: str
     jwt_secret_key:str
-    algorithm: str="HS256"
+    cookie_name: str
+    cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    cookie_secure: str
+    jwt_algorithm: str="HS256"
     jwt_token_expire_minutes: int = 60
 
     model_config = SettingsConfigDict(
@@ -17,3 +23,5 @@ class Settings(BaseSettings):
     )
 
 settings = Settings()
+
+print(settings.cookie_name)

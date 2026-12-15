@@ -1,11 +1,16 @@
 
 # * Password hashing (bcrypt/passlib) & JWT encode/decode
+
+import uuid
+
 from pwdlib import PasswordHash
 from app.core.config import settings
 import secrets
-import jwt
+from jwt import encode as jwt_encode, decode as jwt_decode
+from jwt.exceptions import InvalidTokenError
 from pydantic import BaseModel
-from datetime import datetime, timedelta, UTC
+from datetime import datetime, UTC, timedelta
+from app.schemas.auth import UserResponse
 
 class Token(BaseModel):
     access_token: str
@@ -27,12 +32,20 @@ def verify_password(plain_password, hashed_password):
 
 
 # JWT Access Token
-# def create_access_token(data: dict, expires_delta: timedelta | None = None):
-#     to_encode = data.copy()
-#     if expires_delta:
-#         expire = datetime.now(UTC) + expires_delta
-#     else:
-#         expire = datetime.now(UTC) + timedelta(minutes=15)
-#     to_encode.update({"exp": expire})
-#     encoded_jwt = jwt.encode(to_encode, settings.jwt_secret_key, algorithm=settings.algorithm)
-#     return encoded_jwt
+def create_access_token(subject: str, expires_delta: int | None = None) -> str:
+    expire = datetime.now(UTC) + (expires_delta or timedelta(minutes=settings.jwt_token_expire_minutes))
+    payload: dict = {
+        "sub": subject,
+        "exp": expire,
+        "jti": str(uuid.uuid4())
+    }
+    return jwt_encode(payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
+
+
+def decode_access_token(token: str) -> dict:
+    payload = jwt_decode(
+        token,
+        settings.jwt_secret_key,
+        algorithms=[settings.jwt_algorithm]
+    )
+    return payload.get("sub")

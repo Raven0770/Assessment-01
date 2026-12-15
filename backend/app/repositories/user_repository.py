@@ -25,6 +25,7 @@ class UserRepository:
         stmt = select(Users).where(Users.full_name == normalized_full_name)
         return self.db.scalar(stmt)
 
+
     def create(self,
                full_name: str,
                email: str,

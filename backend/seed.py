@@ -4,16 +4,17 @@
 from app.db.session import engine
 from app.models.models import Users
 from sqlmodel import Session, select
+from app.core.security import hash_password
 
 sample_users = [
     {
         "full_name": "Aice1", 
-        "email": "alice1@company.com",
+        "email": "alice@company.com",
         "hashed_password": "12345678",
     },
     {
         "full_name": "Bob1", 
-        "email": "bob1@company.com",
+        "email": "bob@company.com",
         "hashed_password": "12345678",
     }
 ]
@@ -21,7 +22,11 @@ sample_users = [
 def seed_db(data: list[dict]):
     with Session(engine) as session:
         for record in data:
-            user = Users(**record)
+            user = Users(
+                full_name=record.get("full_name"),
+                email=record.get("email"),
+                hashed_password=hash_password(record.get("hashed_password"))
+            )
             print(user)
             session.add(user)
         session.commit()
