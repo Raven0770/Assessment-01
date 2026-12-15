@@ -32,3 +32,13 @@
 - Created Schema for Request And Respone (Create)
 - Created Repository (Ticket Creation)
 - Started to Implement Service For Note Creation. Need to continue from here.
+
+
+# Day 4
+
+- Implememted End-to-End Register Endpoint that includes -
+    - Schema Validation
+    - Repository
+    - Password Hashing
+    - Update Alembic Migration
+    - Test using Postman Tool
