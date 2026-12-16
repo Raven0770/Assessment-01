@@ -42,3 +42,25 @@
     - Password Hashing
     - Update Alembic Migration
     - Test using Postman Tool
+
+
+# Dat 5
+
+- Implemented 2 API end Points -
+
+    1. `Post auth/login` - For user Login with
+
+        - JWT authentication
+        - Cookie-Based Access Token Storage
+        - Tested Using Postman
+    
+    2. `Get auth/me` - For getting current user details based on cookie stored
+        - Tested With Postman 
+
+- Pending - 
+
+    1. Managing Token Life
+    
+    2. Clear Expired Token
+
+    3. Revoke the Token
