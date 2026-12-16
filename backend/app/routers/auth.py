@@ -8,11 +8,11 @@ from app.core.security import (
 from app.services.auth_service import AuthService
 from app.schemas.auth import UserResponse, RegisterRequest, LoginRequest, RegisterResponse, LoginResponse
 
-from app.routers.api.v1.dependency import get_auth_service, get_current_user
+from app.routers.dependency import get_auth_service, get_current_user
 from app.models.models import Users
 
 
-router = APIRouter(prefix="/auth", tags=["auth"])
+router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 
 @router.post(
     "/register",

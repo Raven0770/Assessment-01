@@ -24,7 +24,7 @@ def get_current_user(
     if not token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Not authenticated ",
+            detail="Not authenticated1",
         )
 
     try:
@@ -33,14 +33,14 @@ def get_current_user(
     except (jwt.InvalidTokenError, ValueError):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Not auth",
+            detail="Not authenticated2",
         ) from None
 
     user = user_repository.get_by_id(user_id)
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Not authenticated",
+            detail="Not authenticated3",
         )
 
     return user
