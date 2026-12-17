@@ -64,3 +64,13 @@
     2. Clear Expired Token
 
     3. Revoke the Token
+
+
+
+# Day 6
+
+- Created function to generate sequence of `ticket_code`
+
+- Implemented 1 API for Creating Ticket `POST /api/v1/tickets`
+
+- Started Implementation of `GET /api/v1/tickets`
