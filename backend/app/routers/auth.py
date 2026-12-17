@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, Request, Response, status
 from app.core.config import settings
 from app.core.security import (
     create_access_token,
-    decode_access_token
+    revoke_tokens
 )
 
 from app.services.auth_service import AuthService
@@ -47,7 +47,7 @@ def login(
         httponly=True,
         samesite=settings.cookie_samesite,
         secure=settings.cookie_secure,
-        max_age=settings.jwt_token_expire_minutes*60,
+        max_age= settings.jwt_token_expire_minutes*60,
         path="/"
     )
     return user
@@ -59,3 +59,18 @@ def login(
 )
 def read_user_me(current_user: Users = Depends(get_current_user)) -> Users:
     return current_user
+
+
+@router.post("/logout")
+def logout(request:Request, response:Response):
+    token = request.cookies.get(settings.cookie_name)
+    if token:
+        revoke_tokens(token)
+    response.delete_cookie(
+        key=settings.cookie_name,
+        path="/",
+        httponly=True,
+        samesite=settings.cookie_samesite,
+        secure=settings.cookie_secure,
+    )
+    return {"message": "Logged Out"}

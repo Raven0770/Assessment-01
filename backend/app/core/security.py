@@ -57,7 +57,7 @@ def revoke_tokens(token: str) -> None:
     exp = payload.get("exp")
     if isinstance(jti, str) and jti and isinstance(exp, (int, float)):
         now_ts = time.time()
-        with _REVOKED_LOCK:
+        with _REVOKED_LOCK: 
             _prune_revoked_tokens(now_ts)
             if exp > now_ts:
                 _REVOKED_JTIS[jti] = float(exp)
@@ -71,7 +71,7 @@ def is_token_revoked(jti: str):
 
 # JWT Access Token
 def create_access_token(subject: str, expires_delta: timedelta | None = None) -> str:
-    expire = datetime.now(UTC) + (2 or timedelta(minutes=settings.jwt_token_expire_minutes))
+    expire = datetime.now(UTC) + (expires_delta or timedelta(minutes=settings.jwt_token_expire_minutes))
     payload: dict = {
         "sub": subject,
         "exp": expire,
@@ -91,6 +91,5 @@ def decode_access_token(token: str) -> dict:
     if isinstance(jti, str) and jti and is_token_revoked(jti):
         raise InvalidTokenError("Token is Revoked")
     if not isinstance(sub, str) or not sub:
-        
         raise InvalidTokenError("Subject context is missing")
     return sub
