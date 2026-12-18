@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from app.models.models import TicketStatusEnum, Tickets
 from app.repositories.ticket_repository import TicketRepository
 from app.repositories.user_repository import UserRepository
-from app.schemas.ticket import TicketCreate
+from app.schemas.ticket import TicketCreate, TicketResponseList
 
 MAX_TICKET_CODE_ATTEMPTS = 5
 def _is_ticket_code_conflict(exc: IntegrityError) -> bool:
@@ -67,6 +67,34 @@ class TicketService:
             detail="Could not generate a unique ticket code. Please retry.",
         )
 
+    def get_all_ticket_by_user_id(
+            self,
+            user_id: uuid.UUID,
+            status: TicketStatusEnum | None,
+            search: str | None
+    ) -> TicketResponseList:
+        result = self.ticket_repo.get_all_ticket_by_user(
+            user_id=user_id,
+            status=status,
+            search=search
+        )
+        items = [
+            {
+                "id": ticket.id,
+                "ticket_code": ticket.ticket_code,
+                "title": ticket.title,
+                "description": ticket.description,
+                "status": ticket.status,
+                "priority": ticket.priority,
+                "created_by": ticket.created_by,
+                "created_at": ticket.created_at,
+                "updated_at": ticket.updated_at,
+                "creator_name": creator_name,
+            }
+            for ticket, creator_name in result
+        ]
+        print(items)
+        return {"items": items, "total": len(result)}
 
 
 

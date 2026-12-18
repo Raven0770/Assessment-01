@@ -19,13 +19,6 @@ class TicketCreate(SQLModel):
     description: str = Field(min_length=10, max_length=5000)
     priority: PriorityEnum = Field(default=PriorityEnum.MEDIUM)
 
-    @field_validator("title", mode="before")
-    @classmethod
-    def trim_title(cls, value: object) -> object:
-        if isinstance(value, str):
-            return value.strip()
-        return value
-
 
 class TicketUpdate(SQLModel):
     title: str | None = Field(default=None, min_length=5, max_length=120)
@@ -36,7 +29,6 @@ class TicketUpdate(SQLModel):
 
 class TicketResponse(SQLModel):
     model_config = ConfigDict(from_attributes=True)
-
     id: uuid.UUID
     ticket_code: str
     title: str
@@ -47,8 +39,10 @@ class TicketResponse(SQLModel):
     created_at: datetime
     updated_at: datetime
 
-class TicketResponseList(SQLModel):
-    model_config = ConfigDict(from_attributes=True)
+class WithTicketOwnerName(TicketResponse):
+    creator_name: str
 
-    items: list[TicketResponse]
+class TicketResponseList(SQLModel):
+    items: list[WithTicketOwnerName]
     total: int
+    model_config = ConfigDict(from_attributes=True)

@@ -1,11 +1,13 @@
 from datetime import UTC, datetime
 import uuid
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, or_
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.models.models import PriorityEnum, TicketStatusEnum, Tickets
+from typing import Any
+
+from app.models.models import PriorityEnum, TicketStatusEnum, Tickets, Users
 
 
 class TicketRepository:
@@ -21,8 +23,37 @@ class TicketRepository:
         )
         return self.db.scalar(stmt)
 
+
+    def get_all_ticket_by_user(
+            self, 
+            user_id: uuid.UUID,
+            status: TicketStatusEnum | None,
+            search: str | None,
+            )-> list[dict[str, Any]]:
+        stmt = select(
+            Tickets,
+            Users.full_name.label("creator_name")
+        ).join(Users, Tickets.created_by == Users.id)
+
+        if status is not None:
+            stmt = stmt.where(Tickets.status == status)
+
+        if search:
+            pattern = f"{search}"
+            stmt = stmt.where(
+                or_(
+                    Tickets.title.ilike(pattern),
+                    Tickets.description.ilike(pattern),
+                    Tickets.ticket_code.ilike(pattern),
+                    Tickets.priority.ilike(pattern)
+                )
+            )
+
+        stmt = stmt.order_by(Tickets.created_at.desc())
+
+        return self.db.execute(stmt).all()
+
     def count_by_user(self, user_id: uuid.UUID) -> int:
-    
         stmt = select(func.count()).select_from(Tickets).where(Tickets.created_by == user_id)
         return int(self.db.scalar(stmt) or 0)
 
