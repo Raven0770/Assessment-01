@@ -87,4 +87,24 @@
 
     - Get all Tickets as `TicketsList` and git count of `total` Tickets in List.
 
-- Started `PATCH /api/v1/tickets/{ticket_id}/status` API Endpoint
+- Started `PATCH /api/v1/tickets/{ticket_id}/status` API Endpoint 
+
+
+
+# Day 8
+
+- Implemented `PATCH /api/v1/tickets/{ticket_id}/status` API Endpoint handles -
+
+    - Updating status
+
+    - Prevent to update directly from `CLOSED` to `OPEN` and get's message saying first move to `IN_PROGRESS`
+
+    - Verfy user (Protected) (Using Depedency)
+
+    - Handling wrong `ticket_id`
+
+- Started with understanding frontend Requirements and design plan
+
+    - Understand functionality, constraints, layers 
+
+    - Understanding Requirements for network layer
