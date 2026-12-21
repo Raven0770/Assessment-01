@@ -67,10 +67,24 @@
 
 
 
-# Day 6
+ # Day 6
 
 - Created function to generate sequence of `ticket_code`
 
 - Implemented 1 API for Creating Ticket `POST /api/v1/tickets`
 
 - Started Implementation of `GET /api/v1/tickets`
+
+
+
+# Day 7 
+
+- Implemented `GET /api/v1/tickets` API Endpoint End-to-End with features such as -
+
+    - Partial Search using `alike` (Optional)
+
+    - Fiter the ticket by Status code such as `OPEN`, `IN_PROGRESS`, `CLOSED` (Optional)
+
+    - Get all Tickets as `TicketsList` and git count of `total` Tickets in List.
+
+- Started `PATCH /api/v1/tickets/{ticket_id}/status` API Endpoint
