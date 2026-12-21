@@ -1,8 +1,10 @@
+import uuid
+
 from fastapi import APIRouter, Depends, status, Query
 
 from app.models.models import Tickets, Users
 from app.routers.dependency import get_current_user, get_ticket_service
-from app.schemas.ticket import TicketCreate, TicketResponse, TicketResponseList
+from app.schemas.ticket import TicketCreate, TicketResponse, TicketResponseList, TicketStatusUpdate
 from app.services.ticket_service import TicketService
 from app.models.models import TicketStatusEnum
 
@@ -44,8 +46,19 @@ def list_tickets(
 
 
 
-# @router.patch(
-#     "/tickets",
-#     response_model=TicketResponseList,
-#     status_code=status.HTTP_200_OK,
-# )
+@router.patch(
+    "/tickets/{ticket_id}/status",
+    response_model=TicketResponse,
+    status_code=status.HTTP_200_OK,
+)
+def update_ticket_status(
+    ticket_id: uuid.UUID,
+    payload: TicketStatusUpdate,
+    current_user: Users = Depends(get_current_user),
+    ticket_service: TicketService = Depends(get_ticket_service)
+)->TicketResponse:
+    return ticket_service.update_ticket_status(
+        ticket_id = ticket_id,
+        updated_status = payload.status,
+        user_id = current_user.id 
+    )

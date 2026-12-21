@@ -35,20 +35,13 @@ def get_ticket_service(
     return TicketService(ticket_repository, user_repository)
 
 
-def _extract_token(request: Request) -> str | None:
-    auth_header = request.headers.get("Authorization")
-    if auth_header:
-        scheme, _, credentials = auth_header.partition(" ")
-        if scheme.lower() == "bearer" and credentials.strip():
-            return credentials.strip()
-    return request.cookies.get(settings.cookie_name)
-
 
 def get_current_user(
     request: Request,
     user_repository: UserRepository = Depends(get_user_repository),
 ) -> Users:
-    token = _extract_token(request)
+    token = request.cookies.get(settings.cookie_name)
+    print(token)
     if not token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

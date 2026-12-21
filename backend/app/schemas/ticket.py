@@ -46,3 +46,6 @@ class TicketResponseList(SQLModel):
     items: list[WithTicketOwnerName]
     total: int
     model_config = ConfigDict(from_attributes=True)
+
+class TicketStatusUpdate(SQLModel):
+    status: TicketStatusEnum

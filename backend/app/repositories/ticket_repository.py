@@ -91,3 +91,22 @@ class TicketRepository:
         self.db.refresh(ticket)
         return ticket
 
+    def get_by_id(self, ticket_id: uuid.UUID) -> Tickets | None:
+        stmt = select(Tickets).where(Tickets.id == ticket_id)
+        return self.db.scalar(stmt)
+
+    def update_status(
+            self, 
+            updated_status: TicketStatusEnum,
+            ticket: Tickets
+    ) -> Tickets | None:
+        ticket.status = updated_status
+        ticket.updated_at = datetime.now(UTC)
+        try:
+            self.db.commit()
+        except SQLAlchemyError:
+            self.db.rollback()
+            raise
+        self.db.refresh(ticket)
+        return ticket
+

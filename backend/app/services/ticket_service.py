@@ -96,6 +96,37 @@ class TicketService:
         print(items)
         return {"items": items, "total": len(result)}
 
+    def update_ticket_status(
+            self,
+            ticket_id: uuid.UUID,
+            user_id: uuid.UUID,
+            updated_status: TicketStatusEnum
+    ) -> Tickets:
+
+        ticket = self.ticket_repo.get_by_id(ticket_id=ticket_id)
+
+        if ticket is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Ticket Doesnot Exist"
+            )
+
+        if ticket.created_by != user_id:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="ERR_TICKET_OWNERSHIP_VIOLATION: Not authorized to modify this ticket"
+            )
+
+        if ticket.status == "CLOSED" and updated_status == "OPEN":
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail = "ERR_INVALID_STATUS_TRANSITION: CLOSED tickets cannot be reopened directly; move to IN_PROGRESS first"
+            )
+
+        return self.ticket_repo.update_status(
+            updated_status = updated_status,
+            ticket=ticket
+        )
 
 
 
