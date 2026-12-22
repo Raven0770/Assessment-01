@@ -1,0 +1,20 @@
+.login-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 25px;
+    border: 2px solid black;
+    margin: 30px 100px;
+}
+
+button{
+    border: 3px solid black;
+    margin-bottom: 50px;
+    margin-top: 50px;
+    padding: 10px;
+    border-radius: 35px;
+}
+
+input{
+    border: 2px solid red;
+}
