@@ -2,6 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, EmailStr
 import uuid
+from app.models.models import Users
 
 class RegisterRequest(BaseModel):
     email: EmailStr 
@@ -26,3 +27,16 @@ class RegisterResponse(UserResponse):
 class LoginResponse(UserResponse):
     pass
 
+
+class UserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    full_name: str
+    email: EmailStr
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: UserOut

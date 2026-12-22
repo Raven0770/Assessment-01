@@ -6,7 +6,7 @@ from app.core.security import (
 )
 
 from app.services.auth_service import AuthService
-from app.schemas.auth import UserResponse, RegisterRequest, LoginRequest, RegisterResponse, LoginResponse
+from app.schemas.auth import UserResponse, RegisterRequest, LoginRequest, RegisterResponse, LoginResponse, Token
 
 from app.routers.dependency import get_auth_service, get_current_user
 from app.models.models import Users
@@ -32,25 +32,23 @@ def register(
 
 @router.post(
     "/login",
-    response_model=LoginResponse,
+    response_model=Token,
 )
 def login(
     payload: LoginRequest,
-    response: Response,
     auth_service: AuthService = Depends(get_auth_service)
 ):
     user = auth_service.authenticate_user(email=payload.email, password=payload.password)
     token = create_access_token(subject=str(user.id))
-    response.set_cookie(
-        key=settings.cookie_name,
-        value=token,
-        httponly=True,
-        samesite=settings.cookie_samesite,
-        secure=settings.cookie_secure,
-        max_age= settings.jwt_token_expire_minutes*60,
-        path="/"
-    )
-    return user
+    return {
+        "access_token": token, 
+        "token_type": "bearer",
+        "user": {
+            "id": user.id,
+            "full_name": user.full_name,
+            "email": user.email
+        }        
+    }
 
 
 @router.get(
@@ -61,16 +59,3 @@ def read_user_me(current_user: Users = Depends(get_current_user)) -> Users:
     return current_user
 
 
-@router.post("/logout")
-def logout(request:Request, response:Response):
-    token = request.cookies.get(settings.cookie_name)
-    if token:
-        revoke_tokens(token)
-    response.delete_cookie(
-        key=settings.cookie_name,
-        path="/",
-        httponly=True,
-        samesite=settings.cookie_samesite,
-        secure=settings.cookie_secure,
-    )
-    return {"message": "Logged Out"}

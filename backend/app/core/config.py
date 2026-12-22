@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     cros_origin: str = "http://localhost:5173"
     trusted_origins: list[str] = [cros_origin, "https://localhost:8080"]
 
+    
+
     model_config = SettingsConfigDict(
         env_file='.env',
         env_file_encoding='utf-8',

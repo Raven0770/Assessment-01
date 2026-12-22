@@ -5,6 +5,7 @@ import threading
 import time
 import uuid
 
+from fastapi.security import OAuth2PasswordBearer
 from pwdlib import PasswordHash
 from app.core.config import settings
 import secrets
@@ -29,6 +30,7 @@ def generate_secret_key():
 
 # Hash Password
 password_hash = PasswordHash.recommended()
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
 
 def hash_password(password):
     return password_hash.hash(password)
@@ -77,7 +79,7 @@ def create_access_token(subject: str, expires_delta: timedelta | None = None) ->
         "exp": expire,
         "jti": str(uuid.uuid4())
     }
-    return jwt_encode(payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
+    return jwt_encode(payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)   
 
 
 def decode_access_token(token: str) -> dict:
@@ -92,4 +94,4 @@ def decode_access_token(token: str) -> dict:
         raise InvalidTokenError("Token is Revoked")
     if not isinstance(sub, str) or not sub:
         raise InvalidTokenError("Subject context is missing")
-    return sub
+    return payload
