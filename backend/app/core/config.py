@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     jwt_algorithm: str="HS256"
     jwt_token_expire_minutes: int = 60
     cros_origin: str = "http://localhost:5173"
-    trusted_origins: list[str] = [cros_origin, "https://localhost:8080"]
+    trusted_origins: list[str] = [cros_origin, "https://localhost:8000"]
 
     
 

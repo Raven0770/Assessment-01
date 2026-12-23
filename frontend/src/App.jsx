@@ -1,26 +1,39 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import './App.css'
-import Login from './components/Login'
-import Dashboard from "./components/Dashboard"
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Dashboard from "./pages/Dashboard"
+import {AuthProvider} from './context/AuthContext'
 
-import { BrowserRouter, Route, Routes} from 'react-router-dom'
+import { BrowserRouter as Router, Route, Routes, Link} from 'react-router-dom'
 
 function App() {
-  const [token, setToken] = useState('')
+  const { token } = useContext(AuthProvider)
 
-  if(!token){
-    return <Login setToken={setToken} />
+  const isVisble = () =>{
+
   }
-
+  
   return (
-    <div className='wrapper'>
-      <h1>Application</h1>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/dashboard" element={<Dashboard/>} />
-        </Routes>
-      </BrowserRouter>
-    </div>
+      <Router>
+        <AuthProvider>
+          <div style={{"padding": "20px"}}>
+            <nav>
+              <ul>
+                <li ><Link to="/register">Register</Link></li>
+                <li ><Link to="/login">Login</Link></li>
+                <li ><Link to="/dashboard">DashBoard</Link></li>
+              </ul>
+              <Routes>
+                <Route path='/register' element={<Register/>} />
+                <Route path='/login' element={<Login/>} />
+                <Route path='/dashboard' element={<Dashboard/>} />
+              </Routes>
+            </nav>
+          </div>
+          
+        </AuthProvider>
+      </Router>
   )
 }
 
