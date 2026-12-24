@@ -1,7 +1,9 @@
-import React, { useContext, useState } from "react"
+import React, { useContext, useEffect, useState } from "react"
 import '../global.css'
-import {Link} from 'react-router-dom'
-import { AuthContext } from "../context/AuthContext";
+import { Link } from 'react-router-dom'
+import { useAuth } from "../hooks/useAuth";
+import { Navigate } from "react-router-dom";
+
 
 const Login = () => {
     const [submitting, setSubmitting] = useState(false);
@@ -11,7 +13,7 @@ const Login = () => {
         password: ""
     });
 
-    const { login } = useContext(AuthContext);
+    const { login, user } = useAuth();
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -21,15 +23,19 @@ const Login = () => {
         e.preventDefault();
         setSubmitting(true);
         // console.log(formData.email, formData.password)
-        try{
+        try {
             login(formData.email, formData.password)
         }
-        catch(error){
+        catch (error) {
             console.error(error)
         }
-        finally{
+        finally {
             setSubmitting(false)
         }
+    }
+
+    if (user) {
+        return <Navigate to="/dashboard" replace="true" />
     }
 
 
@@ -102,7 +108,7 @@ const Login = () => {
                         type="submit"
                         disabled={submitting}
                     >
-                        {submitting? "Logging...":"Login"}
+                        {submitting ? "Logging..." : "Login"}
                     </button>
                 </form>
 

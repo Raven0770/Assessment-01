@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 import uuid
 
-from sqlalchemy import func, select, or_
+from sqlalchemy import String, func, select, or_
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -30,10 +30,12 @@ class TicketRepository:
             status: TicketStatusEnum | None,
             search: str | None,
             )-> list[dict[str, Any]]:
-        stmt = select(
-            Tickets,
-            Users.full_name.label("creator_name")
-        ).join(Users, Tickets.created_by == Users.id)
+        stmt = (select(
+                Tickets,
+                Users.full_name.label("creator_name")
+            ).join(Users, Tickets.created_by == Users.id)
+            .where(Tickets.created_by == user_id)
+            )
 
         if status is not None:
             stmt = stmt.where(Tickets.status == status)

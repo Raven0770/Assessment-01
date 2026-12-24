@@ -40,6 +40,6 @@ export const fetchUserProfile = async (token) => {
         return response.data
     } catch (error) {
         console.error("Fetch user profile error", error.response?.data?.detail);
-        throw error;
+        return error;
     }
 };

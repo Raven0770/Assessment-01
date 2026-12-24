@@ -1,5 +1,7 @@
 @import "tailwindcss";
+@config "../tailwind.config.cjs";
 
+    
 .login-wrapper {
     display: flex;
     flex-direction: column;

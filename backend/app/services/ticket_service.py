@@ -93,7 +93,7 @@ class TicketService:
             }
             for ticket, creator_name in result
         ]
-        print(items)
+        # print(items)
         return {"items": items, "total": len(result)}
 
     def update_ticket_status(

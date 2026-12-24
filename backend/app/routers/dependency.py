@@ -55,6 +55,7 @@ def get_current_user(
     try:
         payload = decode_access_token(token)
         user_id = uuid.UUID(str(payload.get("sub")))
+        # print("===================",user_id)
     except jwt.InvalidTokenError:
         raise credentials_exception
 
@@ -62,4 +63,5 @@ def get_current_user(
     if user is None:
         raise credentials_exception
 
+    # print(user)
     return user

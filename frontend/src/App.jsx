@@ -3,37 +3,31 @@ import './App.css'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import Dashboard from "./pages/Dashboard"
-import {AuthProvider} from './context/AuthContext'
 
-import { BrowserRouter as Router, Route, Routes, Link} from 'react-router-dom'
+
+import { BrowserRouter as Router, Route, Routes, Link, Navigate } from 'react-router-dom'
+import { useAuth } from './hooks/useAuth'
 
 function App() {
-  const { token } = useContext(AuthProvider)
+  const { user } = useAuth();
 
-  const isVisble = () =>{
-
-  }
-  
   return (
-      <Router>
-        <AuthProvider>
-          <div style={{"padding": "20px"}}>
-            <nav>
-              <ul>
-                <li ><Link to="/register">Register</Link></li>
-                <li ><Link to="/login">Login</Link></li>
-                <li ><Link to="/dashboard">DashBoard</Link></li>
-              </ul>
-              <Routes>
-                <Route path='/register' element={<Register/>} />
-                <Route path='/login' element={<Login/>} />
-                <Route path='/dashboard' element={<Dashboard/>} />
-              </Routes>
-            </nav>
-          </div>
-          
-        </AuthProvider>
-      </Router>
+      <Routes>
+        <Route
+          path='/'
+          element={
+            (user ? <Dashboard /> : <Navigate to="/login" replace/>)
+          }
+        />
+        <Route
+          path='/login'
+          element={
+            (!user ? <Login /> : <Navigate to="/" replace/>)
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+
   )
 }
 
