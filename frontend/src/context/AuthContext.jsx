@@ -14,7 +14,7 @@ function AuthProvider({ children }) {
     if (token) {
       const getUser = async () => {
         try {
-          const userData = await fetchUserProfile(token);
+          const userData = await fetchUserProfile();
           setUser(userData);
         } catch (error) {
           logout();
@@ -34,6 +34,10 @@ function AuthProvider({ children }) {
       navigate("/");
     }
   };
+  
+  // const searchAndFilter = async () => {
+  //   const 
+  // }
 
   const register = async (full_name, email, password) => {
     await registerUser({ full_name, email, password });
@@ -50,6 +54,7 @@ function AuthProvider({ children }) {
   const createTicket = async ({title, description, priority}) =>{
     await createTic({title, description, priority})
   }
+
 
   return (
     <AuthContext.Provider value={{ token, user, login, register, logout, createTicket }}>

@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     cookie_samesite: Literal["lax", "strict", "none"] = "lax"
     cookie_secure: bool = False
     jwt_algorithm: str="HS256"
-    jwt_token_expire_minutes: int = 60
+    jwt_token_expire_minutes: int = 60 * 12
     cros_origin: str = "http://localhost:5173"
     trusted_origins: list[str] = [cros_origin, "https://localhost:8000"]
 

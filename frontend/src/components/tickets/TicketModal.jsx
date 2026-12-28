@@ -71,7 +71,7 @@ export function TicketModal({className = ""}) {
                 size="xs"
                 open={open}
                 handler={handleOpen}
-                className="bg-white shadow-xl"
+                className="bg-black shadow-xl"
             >
                 <Card className="mx-auto w-full max-w-[24rem]">
                     <form onSubmit={handleSubmit}>
@@ -121,7 +121,7 @@ export function TicketModal({className = ""}) {
                                     onChange={(val)=> setPriority(val)}
                                 >
                                     <Option value="HIGH">HIGH</Option>
-                                    <Option value="MEDIUM" >MEDIUM</Option>
+                                    <Option value="MEDIUM">MEDIUM</Option>
                                     <Option value="LOW">LOW</Option>
                                 </Select>
                             </div>

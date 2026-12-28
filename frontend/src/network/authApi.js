@@ -6,7 +6,8 @@ export const loginUser = async ({email, password}) => {
     try {
         const response = await httpClient.post(
             'auth/login',
-            {email, password},{"skipAuth": true}
+            {email, password},
+            {"skipAuth": true}
         )
         return response.data
     } catch(error){
@@ -31,7 +32,7 @@ export const registerUser = async (credentials = {}) => {
     }
 };
 
-export const fetchUserProfile = async (token) => {
+export const fetchUserProfile = async () => {
     // credentials["skipAuth"] = false;
     try {
         const response = await httpClient.get(

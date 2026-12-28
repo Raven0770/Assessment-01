@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, Link, useSearchParams, Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { listTickets } from "../network/ticketApi";
@@ -6,6 +6,8 @@ import LoadingSpinner from "../components/common/LoadingSpinner";
 import EmptyState from "../components/common/EmptyState";
 import TicketCard from "../components/tickets/TicketCard"
 import { TicketModal } from "../components/tickets/TicketModal";
+import Filter from "../components/common/Filter";
+import Search from "../components/common/Search";
 
 
 
@@ -18,6 +20,14 @@ export default function Dashboard() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
     const [totalTicket, setTotalTicket] = useState(0)
+    const [selectedGroup, setSelectedGroup] = useState("ALL");
+    const [search, setSearch] = useState("");
+    const [queryParameter, setQueryParameter] = useState({
+        filter: undefined,
+        search: undefined
+    })
+
+
 
     useEffect(() => {
         if (!user) return;
@@ -60,6 +70,38 @@ export default function Dashboard() {
         return <Navigate to="/login" replace={true} />;
     }
 
+    
+    function handlefinalSubmit(){
+        console.log(selectedGroup)
+        if(selectedGroup !== "ALL"){
+            setQueryParameter(preObj=>({
+                ...preObj,
+                filter: selectedGroup,
+                search: search
+            }))
+        }
+        else{
+            setQueryParameter(preObj=>({
+                ...preObj,
+                filter: undefined,
+                search: search
+            }))
+        }
+    }
+
+    function handleFilter(event) {
+        setSelectedGroup(event.target.value)    
+    }
+
+    function handleSearch(newSearch) {
+        setSearch(newSearch)
+    }
+
+
+    // useEffect(()=>{}, [queryParameter])
+
+
+
 
     return (
         <>
@@ -83,6 +125,17 @@ export default function Dashboard() {
 
             </div>
 
+            <Filter handleFilter={handleFilter} />
+            <Search handleSearch={handleSearch} search={search} />
+            <button 
+                type="button"
+                onClick={handlefinalSubmit}
+                className="!border-0 mr-10 border-0 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ml-10"
+            >
+                Filter and Search
+            </button>
+            
+
             {error && (
                 <p className="alert alert-error" role="alert">
                     {error}
@@ -95,6 +148,7 @@ export default function Dashboard() {
                 <EmptyState />
             ) : (
                 <div>
+
                     {
                         tickets.map((ticket) => (
                             <TicketCard key={ticket.id} ticket={ticket} />

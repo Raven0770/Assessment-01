@@ -1,8 +1,41 @@
 import { Link } from "react-router-dom";
 import { formatDateTime } from "../../network/ticketApi";
+import { useEffect } from "react";
 
 
 export default function TicketComponent({ ticket }) {
+
+    const options = (status) => {
+        if (status.trim() === "OPEN") {
+            return (
+                <>
+                    <option defaultValue={status} >{status}</option>
+                    <option value="IN_PROGRSS">{"IN_PROGRESS"}</option>
+                    <option value="CLOSED">{"CLOSED"}</option>
+                </>
+            )
+        }
+        else if (status.trim() === "IN_PROGRESS") {
+            return (
+                <>
+                    <option value="OPEN">{"OPEN"}</option>
+                    <option defaultValue={status} >{status}</option>
+                    <option value="CLOSED">{"CLOSED"}</option>
+                </>
+            )
+        }
+        else {
+            return (
+                <>
+                    <option value="OPEN">{"OPEN"}</option>
+                    <option value="IN_PROGRSS">{"IN_PROGRESS"}</option>
+                    <option defaultValue={status} >{status}</option>
+                </>
+            )
+        }
+    }
+
+    
 
     return (
         <>
@@ -34,10 +67,11 @@ export default function TicketComponent({ ticket }) {
                         <br />
                         <span>
                             <span className='text-xl text-red-800 mb-4 font-semibold' >{"Ticket Status: "}</span>
-                            <select className='text-xl px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors' >
-                                <option value="{ticket.status}">{ticket.status || "OPEN"}</option>
-                                <option value="IN_PROGRESS">{"IN_PROGRESS"}</option>
-                                <option value="{ticket.status}">{"CLOSED"}</option>
+                            <select className='text-xl px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors' value={ticket.status} >
+                                {/* <option defaultValue={ticket.status}>{ticket.status}</option>
+                                <option value="IN_PROGRSS">{"IN_PROGRESS"}</option>
+                                <option value="CLOSED">{"CLOSED"}</option> */}
+                                {options(ticket.status)}
                             </select>
                         </span>
                     </div>
@@ -46,5 +80,6 @@ export default function TicketComponent({ ticket }) {
             </div>
         </>
     );
-}
 
+
+}

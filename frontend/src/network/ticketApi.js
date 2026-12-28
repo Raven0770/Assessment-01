@@ -38,6 +38,22 @@ export const createTic = async ({title, description, priority}) => {
 }
 
 
+// export const searchAndFilter = async ({title, description, priority}) => {
+//     console.log({title, description, priority})
+//     try {
+//         const response = await httpClient.post(
+//             'tickets',
+//             {title, description, priority}
+//         );
+//         return response.data;
+//     } catch (err) {
+//         console.error("Failed to create Ticket:", err.response?.data?.detail);
+//         window.alert(err.response?.data?.detail)
+//         return err
+//     }
+// }
+
+
 const dateTimeFormatter = new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
     month: "short",

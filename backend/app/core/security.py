@@ -30,7 +30,9 @@ def generate_secret_key():
 
 # Hash Password
 password_hash = PasswordHash.recommended()
+
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
+# oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
 def hash_password(password):
     return password_hash.hash(password)
