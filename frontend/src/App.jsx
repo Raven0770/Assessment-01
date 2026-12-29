@@ -25,6 +25,10 @@ function App() {
             (!user ? <Login /> : <Navigate to="/" replace/>)
           }
         />
+        <Route
+          path='/register'
+          element={(!user ? <Register />: <Navigate to="/login" replace/>)}
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 

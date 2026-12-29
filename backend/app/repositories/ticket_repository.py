@@ -41,7 +41,7 @@ class TicketRepository:
             stmt = stmt.where(Tickets.status == status)
 
         if search:
-            pattern = f"{search}"
+            pattern = f"%{search.strip()}%"
             stmt = stmt.where(
                 or_(
                     Tickets.title.ilike(pattern),

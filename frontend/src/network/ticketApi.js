@@ -23,7 +23,7 @@ export const listTickets = async (status, search) => {
 
 
 export const createTic = async ({title, description, priority}) => {
-    console.log({title, description, priority})
+    // console.log({title, description, priority})
     try {
         const response = await httpClient.post(
             'tickets',
@@ -38,20 +38,22 @@ export const createTic = async ({title, description, priority}) => {
 }
 
 
-// export const searchAndFilter = async ({title, description, priority}) => {
-//     console.log({title, description, priority})
-//     try {
-//         const response = await httpClient.post(
-//             'tickets',
-//             {title, description, priority}
-//         );
-//         return response.data;
-//     } catch (err) {
-//         console.error("Failed to create Ticket:", err.response?.data?.detail);
-//         window.alert(err.response?.data?.detail)
-//         return err
-//     }
-// }
+export const updateStatusPatch = async (ticket_id, status) => {
+    try{
+        const response = await httpClient.patch(
+            `tickets/${ticket_id}/status`,
+            {status}
+        );
+        return response.data;
+    } catch(error){
+        console.error("Failed to update Status: ", error.response?.data?.detail);
+        window.alert(error.response?.data?.detail)
+        return error
+    }
+}
+
+
+
 
 
 const dateTimeFormatter = new Intl.DateTimeFormat("en-GB", {

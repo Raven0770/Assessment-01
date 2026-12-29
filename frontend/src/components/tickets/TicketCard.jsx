@@ -3,39 +3,47 @@ import { formatDateTime } from "../../network/ticketApi";
 import { useEffect } from "react";
 
 
-export default function TicketComponent({ ticket }) {
+export default function TicketComponent({ ticket, handleStatusChange }) {
+
+    // const options = (status) => {
+    //     if (status.trim() === "OPEN") {
+    //         return (
+    //             <>
+    //                 <option value={status} >{status}</option>
+    //                 <option value="IN_PROGRESS">IN_PROGRESS</option>
+    //                 <option value="CLOSED">{"CLOSED"}</option>
+    //             </>
+    //         )
+    //     }
+    //     else if (status.trim() === "IN_PROGRESS") {
+    //         return (
+    //             <>
+    //                 <option value="OPEN">{"OPEN"}</option>
+    //                 <option value={status} >{status}</option>
+    //                 <option value="CLOSED">{"CLOSED"}</option>
+    //             </>
+    //         )
+    //     }
+    //     else {
+    //         return (
+    //             <>
+    //                 <option value="OPEN">{"OPEN"}</option>
+    //                 <option value="IN_PROGRESS">IN_PROGRESS</option>
+    //                 <option value={status} >{status}</option>
+    //             </>
+    //         )
+    //     }
+    // }
 
     const options = (status) => {
-        if (status.trim() === "OPEN") {
-            return (
-                <>
-                    <option defaultValue={status} >{status}</option>
-                    <option value="IN_PROGRSS">{"IN_PROGRESS"}</option>
-                    <option value="CLOSED">{"CLOSED"}</option>
-                </>
-            )
-        }
-        else if (status.trim() === "IN_PROGRESS") {
-            return (
-                <>
-                    <option value="OPEN">{"OPEN"}</option>
-                    <option defaultValue={status} >{status}</option>
-                    <option value="CLOSED">{"CLOSED"}</option>
-                </>
-            )
-        }
-        else {
-            return (
-                <>
-                    <option value="OPEN">{"OPEN"}</option>
-                    <option value="IN_PROGRSS">{"IN_PROGRESS"}</option>
-                    <option defaultValue={status} >{status}</option>
-                </>
-            )
-        }
-    }
+        const statuses = ["OPEN", "IN_PROGRESS", "CLOSED"]
 
-    
+        return statuses.map((s)=>(
+            <option key={s} value={s}>
+                {s}
+            </option>
+        ));
+    };
 
     return (
         <>
@@ -56,6 +64,11 @@ export default function TicketComponent({ ticket }) {
                         </p>
                         <br />
                         <p>
+                            <span className='text-red-800 mb-4 font-semibold text-xl'>{"Priority: "}</span>
+                            <span className='text-xl text-black-600 mb-4 text-justify'>{ticket.priority || "Ticket Priority"}</span>
+                        </p>
+                        <br />
+                        <p>
                             <span className='text-xl text-red-800 mb-4 font-semibold'>{"Created At: "}</span>
                             <span className='text-xl text-black-600 mb-4'>{formatDateTime(ticket.created_at) || "15/05/2003"}</span>
                         </p>
@@ -67,9 +80,9 @@ export default function TicketComponent({ ticket }) {
                         <br />
                         <span>
                             <span className='text-xl text-red-800 mb-4 font-semibold' >{"Ticket Status: "}</span>
-                            <select className='text-xl px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors' value={ticket.status} >
+                            <select className='text-xl px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors' value={ticket.status} onChange={(e)=>{handleStatusChange(ticket.id, e.target.value)}}>
                                 {/* <option defaultValue={ticket.status}>{ticket.status}</option>
-                                <option value="IN_PROGRSS">{"IN_PROGRESS"}</option>
+                                <option value="IN_PROGRESS">IN_PROGRESS</option>
                                 <option value="CLOSED">{"CLOSED"}</option> */}
                                 {options(ticket.status)}
                             </select>
