@@ -114,7 +114,6 @@ export default function Dashboard() {
         const val = e.target.value
         setFilterStatus(val === "" ? undefined : val)
     }
-
     useEffect(() => {
         if (!user) {
             setIsMounted(false);
@@ -150,7 +149,7 @@ export default function Dashboard() {
         render()
         return () => {
             setIsMounted(false);
-            setFilterStatus(undefined);
+            // setFilterStatus(undefined);
         }
 
     }, [filteredStatus])
@@ -165,7 +164,7 @@ export default function Dashboard() {
         searchTimeout = setTimeout(()=>{
             setSearchParameter(val === ""? undefined: val)
         }, 1000)
-    } 
+    }
 
 
     useEffect(() => {
@@ -201,7 +200,7 @@ export default function Dashboard() {
         // }
 
         render(searchParameter)
-        console.log(searchParameter)
+        // console.log(searchParameter)
         return () => {
             setIsMounted(false);
             // setSearchParameter(undefined)
@@ -222,7 +221,7 @@ export default function Dashboard() {
         }
 
     }
-    
+
 
 
     return (
@@ -249,8 +248,8 @@ export default function Dashboard() {
                 </div>
 
             </div>
-            
-            
+
+
             <Filter handleFilter={handleFilter} />
             <Search handleSearch={handleSearch}/>
 
@@ -268,7 +267,7 @@ export default function Dashboard() {
             ) : (
 
                 <div>
-                    
+
 
                     {
                         tickets.map((ticket) => (
